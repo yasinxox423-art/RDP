@@ -1,0 +1,15 @@
+name: Android-Cloud
+on:
+  workflow_dispatch:
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start Android 10
+        run: |
+          docker run -d -p 5900:5900 --privileged \
+            -e DEVICE="Samsung Galaxy S10" \
+            -e WEB_VNC=true \
+            budtmo/docker-android:emulator_10.0
+          
+          ssh -o StrictHostKeyChecking=no -R 80:localhost:5900 serveo.net
